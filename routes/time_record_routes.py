@@ -1,6 +1,7 @@
 import csv
 import io
 import json
+import re
 import time
 from datetime import datetime
 from pathlib import Path
@@ -13,6 +14,21 @@ from routes.auth_routes import audit, csrf_required, login_required, role_requir
 
 time_record_bp = Blueprint("time_records", __name__, url_prefix="/api/time-records")
 REQUIRED_COLUMNS = {"employee_no", "work_date", "time_in", "time_out", "break_minutes"}
+
+
+def normalize_date(value):
+    """Accept year-first dates such as 2026/10/1 (Excel's style) and return YYYY-MM-DD.
+
+    Day-first dates like 01/10/2026 are ambiguous, so they are left alone and rejected.
+    """
+    match = re.fullmatch(r"(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})", value)
+    return f"{match[1]}-{int(match[2]):02d}-{int(match[3]):02d}" if match else value
+
+
+def normalize_time(value):
+    """Accept 8:00 or 08:00:00 and return HH:MM."""
+    match = re.fullmatch(r"(\d{1,2}):(\d{2})(?::00)?", value)
+    return f"{int(match[1]):02d}:{match[2]}" if match else value
 
 
 def valid_time(value):
@@ -40,7 +56,7 @@ def list_time_records():
             """SELECT tr.*, e.employee_number, e.full_name
                FROM time_records tr
                JOIN employees e ON e.id = tr.employee_id
-               ORDER BY tr.work_date DESC, tr.id DESC LIMIT 500"""
+               ORDER BY tr.work_date DESC, tr.id DESC"""
         ).fetchall()
     else:
         return jsonify({"success": False, "error": "You do not have permission to view time records"}), 403
@@ -93,9 +109,9 @@ def import_time_records():
     for row_number, row in enumerate(reader, start=2):
         reasons = []
         employee_no = (row.get("employee_no") or "").strip()
-        work_date = (row.get("work_date") or "").strip()
-        time_in = (row.get("time_in") or "").strip()
-        time_out = (row.get("time_out") or "").strip()
+        work_date = normalize_date((row.get("work_date") or "").strip())
+        time_in = normalize_time((row.get("time_in") or "").strip())
+        time_out = normalize_time((row.get("time_out") or "").strip())
         break_text = (row.get("break_minutes") or "").strip()
         employee = db.execute(
             "SELECT * FROM employees WHERE employee_number = ? COLLATE NOCASE",
@@ -108,7 +124,7 @@ def import_time_records():
         try:
             datetime.strptime(work_date, "%Y-%m-%d")
         except ValueError:
-            reasons.append("Work date must use YYYY-MM-DD")
+            reasons.append("Work date must use YYYY-MM-DD (example: 2026-10-01)")
         if not valid_time(time_in) or not valid_time(time_out):
             reasons.append("Time values must use 24-hour HH:MM")
         try:

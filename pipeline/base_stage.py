@@ -16,9 +16,13 @@ class PipelineStage(ABC):
             result = self.execute(context)
             status = "Completed"
             error_messages = ""
-            if hasattr(result, "get") and result.get("errors"):
+            if hasattr(result, "get") and result.get("skipped"):
+                status = "Skipped"
+                error_messages = str(result["skipped"])
+            elif hasattr(result, "get") and result.get("errors"):
                 error_messages = "; ".join(result["errors"])
             return {
+                "detail": context.pop("detail", ""),
                 "stage_name": self.name,
                 "status": status,
                 "records_received": context.get("received", 0),
@@ -30,6 +34,7 @@ class PipelineStage(ABC):
         except Exception as error:
             context["errors"] = context.get("errors", 0) + 1
             return {
+                "detail": context.pop("detail", ""),
                 "stage_name": self.name,
                 "status": "Failed",
                 "records_received": context.get("received", 0),

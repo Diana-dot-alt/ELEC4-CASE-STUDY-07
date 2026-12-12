@@ -787,7 +787,7 @@
         if (!await loadRateSets()) return;
         if (dialog.open) dialog.close();
         resetForm();
-        showToast('Rate set saved as a draft. Verify it before using it for payroll.');
+        showToast('Rate set saved and activated.');
       } catch (error) {
         errorMessage.textContent = error.message;
         errorMessage.hidden = false;
@@ -984,6 +984,15 @@
       return rows;
     };
 
+    const normalizeDate = (value) => {
+      const match = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(value);
+      return match ? `${match[1]}-${match[2].padStart(2, '0')}-${match[3].padStart(2, '0')}` : value;
+    };
+    const normalizeTime = (value) => {
+      const match = /^(\d{1,2}):(\d{2})(?::00)?$/.exec(value);
+      return match ? `${match[1].padStart(2, '0')}:${match[2]}` : value;
+    };
+
     const validateCsv = (text) => {
       const parsedRows = parseCsv(text);
       const headers = parsedRows[0].map((header) => header.trim().toLocaleLowerCase());
@@ -1003,6 +1012,9 @@
         if (!row.some((cell) => cell.trim() !== '')) return;
         const rowNumber = index + 2;
         const values = Object.fromEntries(requiredColumns.map((column) => [column, (row[indexes[column]] || '').trim()]));
+        values.work_date = normalizeDate(values.work_date);
+        values.time_in = normalizeTime(values.time_in);
+        values.time_out = normalizeTime(values.time_out);
         let reason = '';
 
         if (row.length > headers.length && row.slice(headers.length).some((value) => value.trim() !== '')) {
@@ -1016,7 +1028,7 @@
         if (!reason && !employee.active) reason = 'This employee is inactive.';
 
         if (!reason && !/^\d{4}-\d{2}-\d{2}$/.test(values.work_date)) {
-          reason = 'Work date must use YYYY-MM-DD format.';
+          reason = 'Work date must use YYYY-MM-DD format (example: 2026-10-01).';
         }
         if (!reason) {
           const parsedDate = new Date(`${values.work_date}T00:00:00Z`);
@@ -1292,6 +1304,10 @@
       clearResult();
       setFeedback('', false);
       const period = selectedPeriod();
+      const editPeriodButton = document.querySelector('#edit-payroll-period');
+      const deletePeriodButton = document.querySelector('#delete-payroll-period');
+      if (editPeriodButton) editPeriodButton.disabled = !period;
+      if (deletePeriodButton) deletePeriodButton.disabled = !period;
       if (!period) {
         rateSelect.innerHTML = '<option value="">Select a payroll period first</option>';
         rateSelect.disabled = true;
@@ -1332,10 +1348,36 @@
       }
     };
 
-    document.querySelector('#add-payroll-period').addEventListener('click', () => {
+    let editingPeriodId = null;
+    const periodTitle = document.querySelector('#period-dialog-title');
+    const openPeriodDialog = (period) => {
+      editingPeriodId = period ? period.id : null;
       periodForm.reset();
+      if (periodTitle) periodTitle.textContent = period ? 'Edit payroll period' : 'Add payroll period';
+      if (period) {
+        document.querySelector('#period-name').value = period.name;
+        document.querySelector('#period-start').value = period.start_date;
+        document.querySelector('#period-end').value = period.end_date;
+      }
       document.querySelector('#period-form-error').hidden = true;
       periodDialog.showModal();
+    };
+    document.querySelector('#add-payroll-period').addEventListener('click', () => openPeriodDialog(null));
+    document.querySelector('#edit-payroll-period')?.addEventListener('click', () => {
+      const period = selectedPeriod();
+      if (period) openPeriodDialog(period);
+    });
+    document.querySelector('#delete-payroll-period')?.addEventListener('click', async () => {
+      const period = selectedPeriod();
+      if (!period) return;
+      if (!window.confirm(`Delete "${period.name}" (${period.start_date} – ${period.end_date})? This cannot be undone.`)) return;
+      try {
+        await window.payrollApi.apiFetch(`/api/payroll-periods/${period.id}`, { method: 'DELETE' });
+        await loadInputs();
+        showToast('Payroll period deleted.');
+      } catch (requestError) {
+        setFeedback(requestError.message, true);
+      }
     });
     document.querySelectorAll('[data-close-period]').forEach((button) => button.addEventListener('click', () => {
       if (periodDialog.open) periodDialog.close();
@@ -1346,8 +1388,9 @@
       const error = document.querySelector('#period-form-error');
       error.hidden = true;
       try {
-        const result = await window.payrollApi.apiFetch('/api/payroll-periods', {
-          method: 'POST',
+        const result = await window.payrollApi.apiFetch(
+          editingPeriodId ? `/api/payroll-periods/${editingPeriodId}` : '/api/payroll-periods', {
+          method: editingPeriodId ? 'PUT' : 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             name: document.querySelector('#period-name').value.trim(),
@@ -1359,7 +1402,7 @@
         periodSelect.value = String(result.payroll_period.id);
         updateInputs();
         periodDialog.close();
-        showToast('Payroll period created.');
+        showToast(editingPeriodId ? 'Payroll period updated.' : 'Payroll period created.');
       } catch (requestError) {
         error.textContent = requestError.message;
         error.hidden = false;

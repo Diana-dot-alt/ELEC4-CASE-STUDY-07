@@ -1,7 +1,7 @@
 from datetime import date
 from decimal import Decimal, InvalidOperation
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, session
 
 from database.db import get_db
 from routes.auth_routes import csrf_required, login_required, role_required
@@ -131,20 +131,22 @@ def create_config():
         return jsonify({"success": False, "error": "The effective date range overlaps an existing rate set"}), 409
     with db:
         cursor = db.execute(
-            "INSERT INTO payroll_rate_sets (name, effective_from, effective_to, status) VALUES (?, ?, ?, 'Draft')",
-            (name, start.isoformat(), end.isoformat() if end else None),
+            """INSERT INTO payroll_rate_sets
+               (name, effective_from, effective_to, status, verified, verified_by, verified_at)
+               VALUES (?, ?, ?, 'Active', 1, ?, CURRENT_TIMESTAMP)""",
+            (name, start.isoformat(), end.isoformat() if end else None, session["user_id"]),
         )
         rate_set_id = cursor.lastrowid
         db.execute(
             """INSERT INTO overtime_rules
                (rate_set_id, name, multiplier, threshold_hours, verified)
-               VALUES (?, 'Overtime', ?, ?, 0)""",
+               VALUES (?, 'Overtime', ?, ?, 1)""",
             (rate_set_id, str(overtime_value), str(threshold_value)),
         )
         db.executemany(
             """INSERT INTO deduction_rules
                (rate_set_id, code, name, calculation_method, value, threshold, cap, verified)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 0)""",
+               VALUES (?, ?, ?, ?, ?, ?, ?, 1)""",
             [(rate_set_id, *rule) for rule in validated_deductions],
         )
     row = db.execute("SELECT * FROM payroll_rate_sets WHERE id=?", (rate_set_id,)).fetchone()
@@ -165,7 +167,6 @@ def verify_config(rate_set_id):
     if not overtime or not deductions:
         return jsonify({"success": False, "error": "Overtime and deduction rules are required before verification"}), 409
 
-    from flask import session
     with db:
         db.execute(
             "UPDATE payroll_rate_sets SET status='Archived' WHERE status='Active' AND id != ?",

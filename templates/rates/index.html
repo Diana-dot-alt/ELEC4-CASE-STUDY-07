@@ -52,6 +52,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m18 9-5 5-4-4-4 4m13-9v4h-4"/></svg>
           <span>Reports</span>
         </a>
+        <a class="nav-link" href="../pipeline/index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3m4 0h3"/></svg>
+          <span>Pipeline</span>
+        </a>
       </nav>
 
       <div class="sidebar-section-label sidebar-section-spaced">MANAGE</div>
@@ -119,7 +123,7 @@
 
         <div class="rate-warning" role="note">
           <span class="rate-warning-icon" aria-hidden="true">!</span>
-          <p><strong>Payroll is unavailable until rules are verified.</strong> Enter rates authorized by your organization, then verify the rate set before using it.</p>
+          <p><strong>Rate sets are active as soon as you save them.</strong> Enter only rates authorized by your organization and check the values before saving.</p>
           <button class="banner-dismiss" type="button" aria-label="Dismiss notice" data-dismiss-notice>×</button>
         </div>
 
@@ -165,7 +169,7 @@
   <dialog class="employee-dialog rate-dialog" id="rate-dialog" aria-labelledby="rate-dialog-title">
     <form class="employee-dialog-form" id="rate-form">
       <div class="dialog-heading">
-        <div><span class="eyebrow">EFFECTIVE-DATED SETTINGS</span><h2 id="rate-dialog-title">Create rate set</h2><p>Enter only organization-approved values. The set remains unavailable until verified.</p></div>
+        <div><span class="eyebrow">EFFECTIVE-DATED SETTINGS</span><h2 id="rate-dialog-title">Create rate set</h2><p>Enter only organization-approved values. The set becomes active as soon as you save it.</p></div>
         <button class="icon-button dialog-close" type="button" aria-label="Close dialog" data-close-rate-dialog>×</button>
       </div>
       <input type="hidden" id="rate-record-id">

@@ -2753,3 +2753,43 @@ body.login-page .login-submit { font-size: 15px !important; }
 .login-panel-footer { margin-top: 0; }
 .payroll-empty-row td { padding: 28px 16px; height: auto; }
 .time-entry-error { margin: 0 0 12px; color: #b42318; font-size: 12px; }
+
+/* System pipeline page */
+.pl-panel { margin-bottom: 22px; }
+.pl-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0; padding: 4px 20px 20px; list-style: none; }
+.pl-item { display: flex; align-items: center; gap: 8px; }
+.pl-arrow { color: var(--muted); font-size: 20px; }
+.pl-node { display: grid; gap: 4px; min-width: 150px; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface); text-align: left; cursor: pointer; transition: border-color .25s, background .25s, transform .25s; }
+.pl-node:hover { transform: translateY(-2px); }
+.pl-node strong { font-size: 15px; }
+.pl-node small { color: var(--muted); font-size: 12px; }
+.pl-step { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--line); color: var(--navy); font-size: 12px; font-weight: 700; }
+.pl-active { border-color: var(--blue); background: #eef6f1; animation: pl-pulse 1s ease-in-out infinite; }
+.pl-done { border-color: #3d9b6b; background: #eaf7f0; }
+.pl-done .pl-step { background: #3d9b6b; color: #fff; }
+.pl-failed { border-color: #c4574a; background: #fff1ed; }
+.pl-failed .pl-step { background: #c4574a; color: #fff; }
+.pl-skipped { border-color: #d6a548; background: #fff8e8; }
+.pl-info { border-color: var(--blue); background: #f4f9f6; }
+@keyframes pl-pulse { 50% { box-shadow: 0 0 0 6px rgba(53, 107, 82, .15); } }
+.pl-detail { margin: 0 20px 20px; padding: 12px 14px; border-radius: 8px; background: var(--canvas); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { .pl-active { animation: none; } .pl-node { transition: none; } }
+@media (max-width: 720px) { .pl-flow { flex-direction: column; } .pl-arrow { transform: rotate(90deg); } }
+
+/* Pipeline explanations */
+.pl-explain-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; padding: 4px 20px 20px; }
+.pl-explain-card { padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.pl-explain-card h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 16px; }
+.pl-explain-card p { margin: 0 0 10px; }
+.pl-explain-card dl { display: grid; gap: 2px; margin: 0; font-size: 13px; }
+.pl-explain-card dt { margin-top: 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+.pl-explain-card dd { margin: 0; }
+.pl-explain-subtitle { margin: 4px 20px 8px; font-size: 15px; }
+.pl-legend { display: grid; gap: 6px; margin: 0; padding: 0 20px; list-style: none; }
+.pl-legend li { display: flex; align-items: center; gap: 8px; }
+.pl-swatch { width: 14px; height: 14px; border: 1.5px solid; border-radius: 4px; }
+.pl-sw-done { border-color: #3d9b6b; background: #eaf7f0; }
+.pl-sw-active { border-color: var(--blue); background: #eef6f1; }
+.pl-sw-skipped { border-color: #d6a548; background: #fff8e8; }
+.pl-sw-failed { border-color: #c4574a; background: #fff1ed; }
+.pl-note { margin: 14px 20px 20px; padding: 10px 14px; border-radius: 8px; background: var(--canvas); }

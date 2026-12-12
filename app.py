@@ -12,6 +12,7 @@ from routes.employee_routes import employee_bp
 from routes.payroll_routes import payroll_bp
 from routes.payout_routes import payout_bp
 from routes.payslip_routes import payslip_bp
+from routes.pipeline_routes import pipeline_bp
 from routes.report_routes import report_bp
 from routes.time_record_routes import time_record_bp
 from routes.api_routes import api_bp
@@ -49,6 +50,7 @@ def create_app(test_config=None):
     app.register_blueprint(payout_bp)
     app.register_blueprint(report_bp)
     app.register_blueprint(api_bp)
+    app.register_blueprint(pipeline_bp)
 
     @app.cli.command("create-admin")
     def create_admin():
@@ -168,6 +170,13 @@ def create_app(test_config=None):
         if denied:
             return denied
         return render_template("reports/index.html")
+
+    @app.get("/pipeline/index.html")
+    def pipeline_page():
+        denied = require_page_role("payroll_clerk")
+        if denied:
+            return denied
+        return render_template("pipeline/index.html")
 
     @app.get("/portal/index.html")
     def portal_page():

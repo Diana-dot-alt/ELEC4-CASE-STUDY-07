@@ -35,6 +35,7 @@ Payroll cannot be calculated until an HR / Payroll Clerk verifies an active rate
 - Payroll calculation, submission, review, and approval workflow
 - Approved payslip PDF and payroll register export
 - Audit and processing-pipeline records
+- Pipeline page: run the processing pipeline from inside the system and see the stage diagram
 
 ## API
 

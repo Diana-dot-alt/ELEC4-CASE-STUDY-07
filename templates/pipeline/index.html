@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" class="pipeline-document">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#243b32">
+  <title>Pipeline | PSU Part-Time Payroll</title>
+  <link rel="stylesheet" href="../../static/css/style.css">
+  <script src="../../static/js/main.js" defer></script>
+  <script src="../../static/js/pipeline.js" defer></script>
+</head>
+<body class="dashboard-page pipeline-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="app-shell" id="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar-top">
+        <a class="brand-lockup" href="../dashboard.html" aria-label="PSU Payroll dashboard">
+          <span class="brand-mark" aria-hidden="true">P</span>
+          <span class="brand-copy"><strong>PSU Payroll</strong><small>HR / Payroll Clerk</small></span>
+        </a>
+        <button class="icon-button sidebar-close" type="button" aria-label="Close navigation" data-sidebar-toggle>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="../dashboard.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="../employees/index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Employees</span>
+        </a>
+        <a class="nav-link" href="../time_records/index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-9 4v3l2 1"/></svg>
+          <span>Time records</span>
+        </a>
+        <a class="nav-link" href="../payroll/index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-13 5h4"/></svg>
+          <span>Payroll</span>
+        </a>
+        <a class="nav-link" href="../payroll/review.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12.5 10.5 15 16 9.5"/><circle cx="12" cy="12" r="9"/></svg>
+          <span>Review &amp; approval</span>
+        </a>
+        <a class="nav-link" href="../payroll/payslips.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v6h6M8 13h8m-8 4h8"/></svg>
+          <span>Payslips</span>
+        </a>
+        <a class="nav-link" href="../reports/index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m18 9-5 5-4-4-4 4m13-9v4h-4"/></svg>
+          <span>Reports</span>
+        </a>
+        <a class="nav-link active" href="index.html" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3m4 0h3"/></svg>
+          <span>Pipeline</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label sidebar-section-spaced">MANAGE</div>
+      <nav class="side-nav">
+        <a class="nav-link" href="../rates/index.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1L11 7.4h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z" transform="translate(-1 -1) scale(1.08)"/></svg>
+          <span>Rate configuration</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+<a class="nav-link sidebar-logout" href="/" data-logout aria-label="Sign out">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+        <span>Sign out</span>
+      </a>
+    </aside>
+
+    <button class="sidebar-scrim" type="button" aria-label="Close navigation" data-sidebar-toggle></button>
+
+    <main class="main-content" id="main-content" tabindex="-1">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-sidebar-toggle>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="breadcrumb"><a href="../dashboard.html">Workspace</a><span class="breadcrumb-divider">/</span><strong>Pipeline</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="today-date" id="today-date"></span>
+          <div class="dropdown-wrap">
+            <button class="icon-button notification-button" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notification-menu" data-dropdown-toggle="notification-menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+            </button>
+            <div class="dropdown-menu notification-menu" id="notification-menu" hidden>
+              <strong>Notifications</strong><p class="dropdown-muted">No new notifications.</p>
+            </div>
+          </div>
+          <div class="profile-divider"></div>
+          <div class="dropdown-wrap">
+            <button class="profile-button" type="button" aria-expanded="false" aria-controls="profile-menu" data-dropdown-toggle="profile-menu">
+              <span class="avatar" aria-hidden="true">U</span>
+              <span class="profile-copy"><strong>Account</strong><small>Staff</small></span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+            </button>
+            <div class="dropdown-menu profile-menu" id="profile-menu" hidden>
+              <strong>Account</strong>
+              <a href="/" data-logout>Sign out</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content pipeline-content">
+        <section class="page-heading">
+          <div>
+            <span class="eyebrow">PROCESSING</span>
+            <h1>System pipeline</h1>
+            <p>Run the pipeline on the records already inside the system and watch each process.</p>
+          </div>
+          <button class="button button-primary" type="button" id="pl-run">Run pipeline</button>
+        </section>
+
+        <section class="panel pl-panel">
+          <div class="panel-heading">
+            <div><h2>Pipeline diagram</h2><p id="pl-status">Ready. Click <strong>Run pipeline</strong> to start.</p></div>
+            <span class="pipeline-ready-badge" id="pl-badge">Idle</span>
+          </div>
+          <ol class="pl-flow" id="pl-flow" aria-label="Pipeline stages"></ol>
+          <div class="pl-detail" id="pl-detail" role="status" aria-live="polite">Click a stage to see what it does.</div>
+        </section>
+
+        <section class="panel pl-panel">
+          <div class="panel-heading">
+            <div><h2>After the pipeline</h2><p>Manual steps in the payroll workflow, with their current status.</p></div>
+          </div>
+          <ol class="pl-flow pl-flow-after" id="pl-after" aria-label="Payroll workflow"></ol>
+        </section>
+
+        <section class="panel pl-panel">
+          <div class="panel-heading">
+            <div><h2>Run results</h2><p>Per-stage counts for the latest run.</p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="activity-table">
+              <thead><tr><th>STAGE</th><th>STATUS</th><th>RECEIVED</th><th>PROCESSED</th><th>ERRORS</th><th>TIME</th></tr></thead>
+              <tbody id="pl-results"><tr><td colspan="6">No run yet.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel pl-panel" id="pl-explanations">
+          <div class="panel-heading">
+            <div><h2>What each process does</h2><p>A plain explanation of every stage in the pipeline.</p></div>
+          </div>
+          <div class="pl-explain-grid">
+            <article class="pl-explain-card">
+              <h3><span class="pl-step">1</span> Acquire</h3>
+              <p>Collects the data the pipeline will work on.</p>
+              <dl>
+                <dt>Input</dt><dd>Time records and their employees in the database.</dd>
+                <dt>Output</dt><dd>The list of records to check.</dd>
+                <dt>If something goes wrong</dt><dd>If there are no time records, the run stops here and shows Failed.</dd>
+              </dl>
+            </article>
+            <article class="pl-explain-card">
+              <h3><span class="pl-step">2</span> Validate</h3>
+              <p>Checks that every record makes sense before it is used for pay.</p>
+              <dl>
+                <dt>Input</dt><dd>The acquired records.</dd>
+                <dt>Output</dt><dd>Valid records go forward; invalid ones are counted as errors.</dd>
+                <dt>If something goes wrong</dt><dd>Rows with an inactive employee, wrong date or time, or a break longer than the shift are flagged. Nothing is deleted.</dd>
+              </dl>
+            </article>
+            <article class="pl-explain-card">
+              <h3><span class="pl-step">3</span> Clean</h3>
+              <p>Tidies the valid records so they are consistent.</p>
+              <dl>
+                <dt>Input</dt><dd>Records that passed validation.</dd>
+                <dt>Output</dt><dd>Trimmed, normalised records.</dd>
+                <dt>If something goes wrong</dt><dd>This step only formats data, so it rarely fails.</dd>
+              </dl>
+            </article>
+            <article class="pl-explain-card">
+              <h3><span class="pl-step">4</span> Store</h3>
+              <p>Confirms the clean records are saved and records the run itself.</p>
+              <dl>
+                <dt>Input</dt><dd>Cleaned records.</dd>
+                <dt>Output</dt><dd>A saved run log in the pipeline tables (also visible in Reports).</dd>
+                <dt>If something goes wrong</dt><dd>If the records cannot be confirmed in the database, the stage shows fewer processed than received.</dd>
+              </dl>
+            </article>
+            <article class="pl-explain-card">
+              <h3><span class="pl-step">5</span> Process payroll</h3>
+              <p>Calculates a payroll preview: regular pay, overtime, deductions, and net pay.</p>
+              <dl>
+                <dt>Input</dt><dd>Cleaned records of the open period and the verified rate set.</dd>
+                <dt>Output</dt><dd>Totals for employees, gross, deductions, and net. No payroll run is created.</dd>
+                <dt>If something goes wrong</dt><dd>If no verified rate set covers the open period, the stage is Skipped (yellow) with the reason. Verify a rate set in Rate configuration, then run again.</dd>
+              </dl>
+            </article>
+          </div>
+          <h3 class="pl-explain-subtitle">After the pipeline (manual steps)</h3>
+          <div class="pl-explain-grid">
+            <article class="pl-explain-card">
+              <h3>Review &amp; approval</h3>
+              <p>The clerk creates a payroll run in Payroll, submits it, then approves or rejects it. Only approved runs continue.</p>
+            </article>
+            <article class="pl-explain-card">
+              <h3>Payslips</h3>
+              <p>Approved runs produce payslips. Employees can view and download theirs from the portal.</p>
+            </article>
+            <article class="pl-explain-card">
+              <h3>Payout</h3>
+              <p>Approved payslips can be paid to the employee’s payout account.</p>
+            </article>
+          </div>
+          <h3 class="pl-explain-subtitle">How to read the colors</h3>
+          <ul class="pl-legend">
+            <li><span class="pl-swatch pl-sw-done"></span> Done: the stage finished.</li>
+            <li><span class="pl-swatch pl-sw-active"></span> Running: the stage is working now.</li>
+            <li><span class="pl-swatch pl-sw-skipped"></span> Skipped: not enough setup, see the reason shown.</li>
+            <li><span class="pl-swatch pl-sw-failed"></span> Failed: the pipeline stopped at this stage.</li>
+          </ul>
+          <p class="pl-note">The pipeline only reads and checks data. It does not change time records or create payroll runs.</p>
+        </section>
+
+        <footer class="dashboard-footer">
+          <span>PSU Part-Time Payroll</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
